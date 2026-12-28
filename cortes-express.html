@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Candombe Parrilla • Menú de Cortes al Carbón</title>
-  <meta name="description" content="Menú de Cortes Premium Importados y Cortes Nacionales al Carbón • Candombe Parrilla, Hacienda El Castillo, Jamundí.">
+  <title>Candombe Parrilla • Menú Oficial</title>
+  <meta name="description" content="Menú de Cortes Premium, Cortes Nacionales, Menú Almuerzo, Entradas y Bebidas • Candombe Parrilla, Hacienda El Castillo, Jamundí.">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -33,17 +33,17 @@
         #08080b;
     }
     .glass {
-      background: rgba(16, 17, 23, 0.88);
+      background: rgba(16, 17, 23, 0.9);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
     }
-    .cut-card {
+    .dish-card {
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .cut-card:hover {
+    .dish-card:hover {
       transform: translateY(-3px);
     }
-    .cut-card:active {
+    .dish-card:active {
       transform: scale(0.99);
     }
     @keyframes slideUp {
@@ -59,20 +59,20 @@
 </head>
 <body class="min-h-full pb-28">
 
-  <!-- CONTENEDOR PRINCIPAL CENTRADO (MOBILE-FIRST) -->
+  <!-- CONTENEDOR PRINCIPAL CENTRADO -->
   <div class="max-w-lg mx-auto min-h-screen flex flex-col">
 
     <!-- HEADER DE MARCA -->
     <header class="px-5 pt-6 pb-4 text-center relative">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[10px] font-extrabold uppercase tracking-[0.2em] mb-3">
         <i class="fa-solid fa-fire-flame-curved"></i>
-        <span>Menú de Cortes al Carbón</span>
+        <span>Menú Digital Oficial</span>
       </div>
 
       <div class="flex items-center justify-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-orange-600 to-amber-400 p-[2px] shadow-lg shadow-orange-950/60">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-orange-600 to-amber-400 p-[2px] shadow-lg shadow-orange-950/60">
           <div class="w-full h-full bg-[#0c0d12] rounded-[14px] flex items-center justify-center">
-            <i class="fa-solid fa-fire text-amber-400 text-lg"></i>
+            <i class="fa-solid fa-fire text-amber-400 text-xl"></i>
           </div>
         </div>
         <div class="text-left">
@@ -82,73 +82,110 @@
       </div>
 
       <p class="text-xs text-zinc-400 mt-3 max-w-sm mx-auto leading-relaxed">
-        Selección de cortes premium importados y cortes nacionales asados a la brasa al término de su preferencia.
+        Cortes premium importados, selección nacional al carbón, menús de almuerzo, entrada y bebidas.
       </p>
     </header>
 
-    <!-- BARRA DE FILTRO RÁPIDO (STICKY) -->
+    <!-- BARRA DE CATEGORÍAS (STICKY) -->
     <nav class="sticky top-0 z-30 glass border-y border-white/10 px-4 py-3">
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <button onclick="filterCategory('all', this)" class="filter-pill active shrink-0 px-4 py-2 rounded-full text-xs font-extrabold transition-all bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md shadow-orange-950/50">
-          🔥 Todos (<span id="count-all">8</span>)
+        <button onclick="filterCategory('all', this)" class="filter-pill active shrink-0 px-3.5 py-2 rounded-full text-xs font-extrabold transition-all bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md shadow-orange-950/50">
+          🔥 Todos (12)
         </button>
-        <button onclick="filterCategory('premium', this)" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-amber-300 border border-amber-500/30 hover:border-amber-400">
-          👑 Cortes Premium (<span id="count-premium">5</span>)
+        <button onclick="filterCategory('premium', this)" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-amber-300 border border-amber-500/30 hover:border-amber-400">
+          👑 Premium (2)
         </button>
-        <button onclick="filterCategory('normal', this)" class="filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-orange-500/50">
-          🥩 Cortes Normales (<span id="count-normal">3</span>)
+        <button onclick="filterCategory('normales', this)" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-orange-500/50">
+          🥩 Cortes (3)
+        </button>
+        <button onclick="filterCategory('almuerzos', this)" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-orange-500/50">
+          🍽️ Almuerzos (3)
+        </button>
+        <button onclick="filterCategory('entradas', this)" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-orange-500/50">
+          🥟 Entrada (1)
+        </button>
+        <button onclick="filterCategory('bebidas', this)" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-orange-500/50">
+          🍹 Bebidas (3)
         </button>
       </div>
     </nav>
 
-    <!-- CONTENIDO DE CORTES -->
+    <!-- CONTENIDO PRINCIPAL -->
     <main class="px-4 pt-5 space-y-8 flex-1">
 
-      <!-- AVISO DE ACOMPAÑAMIENTO INCLUIDO -->
-      <div class="rounded-2xl bg-gradient-to-r from-zinc-900/90 to-zinc-900/50 border border-zinc-800 px-4 py-3 flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-utensils text-sm"></i>
-        </div>
-        <p class="text-[11px] text-zinc-300 leading-snug">
-          <strong class="text-white">Todos los cortes incluyen guarnición:</strong> Papas en casco o rústicas, ensalada fresca y chimichurri casero de la casa.
-        </p>
-      </div>
-
-      <!-- SECCIÓN 1: CORTES PREMIUM (IMPORTADOS) -->
-      <section id="section-premium" class="space-y-3.5">
-        <div class="flex items-end justify-between border-b border-amber-500/25 pb-2">
+      <!-- SECCIÓN 1: CORTES PREMIUM -->
+      <section id="section-premium" class="menu-section space-y-3.5">
+        <div class="flex items-end justify-between border-b border-amber-500/30 pb-2">
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-400 flex items-center gap-1.5">
               <i class="fa-solid fa-crown"></i> Línea Importada Angus
             </span>
             <h2 class="font-display text-3xl tracking-wider text-white leading-tight mt-0.5">CORTES PREMIUM</h2>
           </div>
-          <span class="text-[11px] font-bold text-amber-300/90 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg">Importados</span>
+          <span class="text-[11px] font-bold text-amber-300/90 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg">Selección Oro</span>
         </div>
-
         <div id="grid-premium" class="space-y-3.5"></div>
       </section>
 
-      <!-- SECCIÓN 2: CORTES NORMALES (NACIONALES) -->
-      <section id="section-normal" class="space-y-3.5">
+      <!-- SECCIÓN 2: CORTES NORMALES -->
+      <section id="section-normales" class="menu-section space-y-3.5">
         <div class="flex items-end justify-between border-b border-orange-500/25 pb-2">
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-orange-400 flex items-center gap-1.5">
-              <i class="fa-solid fa-fire-flame-curved"></i> Selección Nacional
+              <i class="fa-solid fa-fire-flame-curved"></i> Selección Nacional al Carbón
             </span>
             <h2 class="font-display text-3xl tracking-wider text-white leading-tight mt-0.5">CORTES NORMALES</h2>
           </div>
-          <span class="text-[11px] font-bold text-orange-300/90 bg-orange-500/10 border border-orange-500/30 px-2.5 py-1 rounded-lg">Nacionales</span>
+          <span class="text-[11px] font-bold text-orange-300/90 bg-orange-500/10 border border-orange-500/30 px-2.5 py-1 rounded-lg">Parrilla</span>
         </div>
-
-        <div id="grid-normal" class="space-y-3.5"></div>
+        <div id="grid-normales" class="space-y-3.5"></div>
       </section>
 
-      <!-- GUÍA RÁPIDA DE TÉRMINOS -->
+      <!-- SECCIÓN 3: MENÚ ALMUERZO -->
+      <section id="section-almuerzos" class="menu-section space-y-3.5">
+        <div class="flex items-end justify-between border-b border-emerald-500/25 pb-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-emerald-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-utensils"></i> Platos Completos • 350g de Proteína
+            </span>
+            <h2 class="font-display text-3xl tracking-wider text-white leading-tight mt-0.5">MENÚ ALMUERZO</h2>
+          </div>
+          <span class="text-[11px] font-bold text-emerald-300/90 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-lg">Completo</span>
+        </div>
+        <div id="grid-almuerzos" class="space-y-3.5"></div>
+      </section>
+
+      <!-- SECCIÓN 4: ENTRADA -->
+      <section id="section-entradas" class="menu-section space-y-3.5">
+        <div class="flex items-end justify-between border-b border-amber-500/20 pb-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-plate-wheat"></i> Para Comenzar
+            </span>
+            <h2 class="font-display text-3xl tracking-wider text-white leading-tight mt-0.5">ENTRADA</h2>
+          </div>
+        </div>
+        <div id="grid-entradas" class="space-y-3.5"></div>
+      </section>
+
+      <!-- SECCIÓN 5: BEBIDAS -->
+      <section id="section-bebidas" class="menu-section space-y-3.5">
+        <div class="flex items-end justify-between border-b border-rose-500/25 pb-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-rose-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-wine-glass"></i> Jugos Naturales &amp; Vino
+            </span>
+            <h2 class="font-display text-3xl tracking-wider text-white leading-tight mt-0.5">BEBIDAS</h2>
+          </div>
+        </div>
+        <div id="grid-bebidas" class="space-y-3.5"></div>
+      </section>
+
+      <!-- GUÍA DE TÉRMINOS -->
       <section class="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-4 space-y-3">
         <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-zinc-200">
           <i class="fa-solid fa-temperature-high text-orange-500"></i>
-          <span>Guía de Términos al Carbón</span>
+          <span>Guía de Términos para Carnes de Res</span>
         </div>
         <div class="grid grid-cols-2 gap-2 text-[11px]">
           <div class="bg-zinc-950/80 border border-zinc-800/80 rounded-xl p-2.5">
@@ -195,13 +232,13 @@
     </div>
   </div>
 
-  <!-- MODAL PERSONALIZADOR DE CORTE -->
-  <div id="cutModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center" onclick="if(event.target === this) closeCutModal()">
+  <!-- MODAL PERSONALIZADOR DE PLATO / BEBIDA -->
+  <div id="itemModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center" onclick="if(event.target === this) closeItemModal()">
     <div class="animate-sheet w-full max-w-lg bg-[#12131a] border-t sm:border border-zinc-800 rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl">
       <div class="relative h-52 w-full overflow-hidden rounded-t-3xl">
         <img id="modalImg" src="" alt="" class="w-full h-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-t from-[#12131a] via-black/30 to-transparent"></div>
-        <button onclick="closeCutModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center backdrop-blur-md hover:bg-black/80">
+        <button onclick="closeItemModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center backdrop-blur-md hover:bg-black/80">
           <i class="fa-solid fa-xmark"></i>
         </button>
         <div class="absolute bottom-3 left-5 right-5 flex items-end justify-between gap-2">
@@ -216,8 +253,8 @@
       <div class="p-5 space-y-5">
         <p id="modalDesc" class="text-xs text-zinc-300 leading-relaxed"></p>
 
-        <!-- TÉRMINO DE LA CARNE -->
-        <div class="space-y-2">
+        <!-- TÉRMINO DE LA CARNE (SOLO PARA CARNES DE RES) -->
+        <div id="donenessBlock" class="space-y-2">
           <div class="flex items-center justify-between">
             <label class="text-xs font-extrabold text-white">1. Término de la Carne</label>
             <span id="chosenDoneness" class="text-[11px] font-bold text-amber-400">Tres Cuartos (3/4)</span>
@@ -246,9 +283,9 @@
         <div class="space-y-1.5 pt-2 border-t border-zinc-800">
           <label for="modalNotes" class="text-xs font-extrabold text-white flex items-center gap-1.5">
             <i class="fa-solid fa-pen-to-square text-amber-400"></i>
-            <span>2. Observaciones / ¿Desea añadir algo más?</span>
+            <span>Observaciones / ¿Desea añadir algo más?</span>
           </label>
-          <textarea id="modalNotes" rows="2" placeholder="Ej: Añadir bebida, entrada adicional, cambio de guarnición, chimichurri aparte, poca sal..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500 resize-none"></textarea>
+          <textarea id="modalNotes" rows="2" placeholder="Ej: Chimichurri aparte, sin frijol, jugo en agua o leche, sin azúcar, adicional..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500 resize-none"></textarea>
         </div>
 
         <!-- CANTIDAD Y AGREGAR -->
@@ -258,7 +295,7 @@
             <span id="modalQty" class="w-8 text-center font-black text-sm text-white">1</span>
             <button type="button" onclick="changeModalQty(1)" class="w-9 h-9 rounded-lg text-zinc-300 hover:bg-zinc-800 font-bold">+</button>
           </div>
-          <button type="button" onclick="addCutToCart()" class="flex-1 py-3.5 px-4 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
+          <button type="button" onclick="addItemToCart()" class="flex-1 py-3.5 px-4 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
             <span>Agregar</span>
             <span id="modalBtnSubtotal" class="font-black"></span>
           </button>
@@ -290,12 +327,12 @@
         <div>
           <label for="generalObservations" class="text-[11px] font-bold text-zinc-300 flex items-center gap-1.5 mb-1">
             <i class="fa-solid fa-pen-to-square text-amber-400"></i>
-            <span>Observaciones generales / Adicionales (bebidas, entradas, etc.)</span>
+            <span>Observaciones generales / Adicionales</span>
           </label>
-          <textarea id="generalObservations" rows="2" placeholder="Ej: Añadir 2 botellas de agua, vino tinto, entrada para compartir o cualquier solicitud especial..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500 resize-none"></textarea>
+          <textarea id="generalObservations" rows="2" placeholder="Ej: Añadir otra bebida, cambio de acompañamiento o cualquier solicitud adicional..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500 resize-none"></textarea>
         </div>
         <div class="flex items-center justify-between text-sm pt-1">
-          <span class="text-zinc-400 font-semibold">Total en cortes</span>
+          <span class="text-zinc-400 font-semibold">Total del pedido</span>
           <span id="cartModalTotal" class="text-xl font-black text-amber-400">$0</span>
         </div>
         <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
@@ -314,81 +351,138 @@
 
   <script>
     const WHATSAPP_NUMBER = '573151020757';
-    const CLOUD_CATALOG_URL = 'https://xzdrzbaqivsonmuxsruk.supabase.co/storage/v1/object/public/candombe_menu/catalog.json';
 
-    // Base oficial de cortes (todos siempre disponibles, sin etiquetas de agotado)
-    let premiumCuts = [
-      {
-        id: 3,
-        name: 'Entraña (300g)',
-        price: 103000,
-        badge: '⭐ Recomendado',
-        desc: 'Corte delgado de 300 gr y muy sabroso, a la parrilla. Servido con papas en casco, ensalada y chimichurri casero.',
-        img: './assets/express_entrana_angus.jpg'
-      },
-      {
-        id: 37,
-        name: 'Picanha (300g)',
-        price: 97000,
-        badge: '⭐ Recomendado',
-        desc: 'Jugoso corte Angus con papas en casco, ensalada y chimichurri de la casa. ¡Pura calidad en cada bocado!',
-        img: './assets/express_picanha_angus.jpg'
-      },
-      {
-        id: 36,
-        name: 'Rib Eye (300g)',
-        price: 97000,
-        badge: '🥩 Marmoleado',
-        desc: 'Corte marmoleado y jugoso, asado al punto ideal. Servido con papas en casco, ensalada y chimichurri casero.',
-        img: './assets/express_ribeye_angus.jpg'
-      },
-      {
-        id: 1,
-        name: 'New York Steak (300g)',
-        price: 94000,
-        badge: '🥩 Corte 300g',
-        desc: 'Tremendo corte de 300 gramos, jugoso y lleno de sabor. Lo acompañamos con papas en casco, ensalada y chimichurri casero.',
-        img: './assets/express_ribeye_angus.jpg'
-      },
-      {
-        id: 2,
-        name: 'Asado de Tira (300g)',
-        price: 94000,
-        badge: '🥩 Costilla de Res',
-        desc: '300 gr costilla de res cocinada lentamente a la parrilla. Acompañada de papas en casco, ensalada fresca y chimichurri casero.',
-        img: './assets/express_entrana_angus.jpg'
-      }
-    ];
+    const MENU_DATA = {
+      premium: [
+        {
+          id: 101,
+          name: 'Entraña Premium',
+          price: 120000,
+          badge: '👑 Corte Premium',
+          desc: 'Corte premium importado de sabor intenso y máxima terneza asado a la brasa. Servido con papas en casco, ensalada fresca y chimichurri casero.',
+          img: './assets/express_entrana_angus.jpg',
+          requiresDoneness: true
+        },
+        {
+          id: 102,
+          name: 'Picanha Premium (350g)',
+          price: 130000,
+          badge: '👑 Corte Premium 350g',
+          desc: 'Espectacular corte Angus de 350 gramos con capa de grasa dorada y crujiente al carbón. Acompañada de papas en casco, ensalada y chimichurri de la casa.',
+          img: './assets/express_picanha_angus.jpg',
+          requiresDoneness: true
+        }
+      ],
+      normales: [
+        {
+          id: 201,
+          name: 'Bife Chorizo Especial (300g)',
+          price: 64000,
+          badge: '🥩 Corte Grueso 300g',
+          desc: 'Corte grueso y jugoso de lomo (300g) con excelente equilibrio entre grasa y sabor. Servido con papas rústicas, ensalada fresca y chimichurri casero.',
+          img: './assets/bife_de_chorizo.jpg',
+          requiresDoneness: true
+        },
+        {
+          id: 202,
+          name: 'Punta de Anca Especial (300g)',
+          price: 64000,
+          badge: '⭐ Selección Chef',
+          desc: 'Jugosa punta de anca de 300 gramos asada lentamente al carbón vegetal. Acompañada de papas rústicas, ensalada fresca y chimichurri de la casa.',
+          img: './assets/express_punta_anca.jpg',
+          requiresDoneness: true
+        },
+        {
+          id: 203,
+          name: 'Baby Beef Especial (275g)',
+          price: 60000,
+          badge: '⭐ Ultra Tierno',
+          desc: 'Lomo magro de 275 gramos asado al punto ideal con finas hierbas. Servido con papas rústicas, ensalada fresca y chimichurri casero.',
+          img: './assets/express_baby_beef.jpg',
+          requiresDoneness: true
+        }
+      ],
+      almuerzos: [
+        {
+          id: 301,
+          name: 'Menú Lomo de Res (350g)',
+          price: 50000,
+          badge: '🍽️ Menú Almuerzo',
+          desc: 'Arroz, lomo de res (350g) a la parrilla, papa en casco, ensalada fresca y porción de frijol.',
+          img: './assets/menu_lomo_res.jpg',
+          requiresDoneness: true
+        },
+        {
+          id: 302,
+          name: 'Menú Filete de Pollo (350g)',
+          price: 45000,
+          badge: '🍽️ Menú Almuerzo',
+          desc: 'Arroz, filete de pollo (350g) a la parrilla, papa en casco, ensalada fresca y porción de frijol.',
+          img: './assets/menu_filete_pollo.jpg',
+          requiresDoneness: false
+        },
+        {
+          id: 303,
+          name: 'Menú Lomo de Cerdo (350g)',
+          price: 40000,
+          badge: '🍽️ Menú Almuerzo',
+          desc: 'Arroz, lomo de cerdo (350g) a la parrilla, papa en casco, ensalada fresca y porción de frijol.',
+          img: './assets/menu_lomo_cerdo.jpg',
+          requiresDoneness: false
+        }
+      ],
+      entradas: [
+        {
+          id: 401,
+          name: 'Entrada de Rellena',
+          price: 20000,
+          badge: '🥟 Para Comenzar',
+          desc: 'Rellena artesanal a la brasa servida con arepita recién asada.',
+          img: './assets/morcilla_rellena.jpg',
+          requiresDoneness: false
+        }
+      ],
+      bebidas: [
+        {
+          id: 501,
+          name: 'Jugo Natural de Lulo',
+          price: 9000,
+          badge: '🍹 Natural',
+          desc: 'Jugo natural recién preparado de lulo fresco, refrescante y artesanal.',
+          img: './assets/jugo_lulo_real.jpg',
+          requiresDoneness: false
+        },
+        {
+          id: 502,
+          name: 'Jugo Natural de Mango',
+          price: 9000,
+          badge: '🍹 Natural',
+          desc: 'Jugo natural recién preparado de mango maduro, suave y refrescante.',
+          img: './assets/jugo_mango_real.jpg',
+          requiresDoneness: false
+        },
+        {
+          id: 503,
+          name: 'Jarra de Vino Tinto de Verano',
+          price: 72000,
+          badge: '🍷 Para Compartir',
+          desc: 'Jarra de vino tinto de verano bien frío con cítricos frescos, ideal para compartir en la mesa.',
+          img: './assets/jarra_tinto_verano.jpg',
+          requiresDoneness: false
+        }
+      ]
+    };
 
-    let normalCuts = [
-      {
-        id: 4,
-        name: 'Bife Chorizo Especial (300g)',
-        price: 64000,
-        badge: '🥩 Corte Grueso 300g',
-        desc: '300 gr Corte grueso y jugoso de lomo, con buen equilibrio entre grasa y sabor. Lo acompañamos con papas rústicas, ensalada y chimichurri casero.',
-        img: './assets/bife_de_chorizo.jpg'
-      },
-      {
-        id: 5,
-        name: 'Punta de Anca Especial (300g)',
-        price: 64000,
-        badge: '⭐ Recomendado',
-        desc: 'Jugosa punta de anca de 300 gr con papas rústicas, ensalada y chimichurri de la casa. ¡Pura calidad en cada bocado!',
-        img: './assets/express_punta_anca.jpg'
-      },
-      {
-        id: 6,
-        name: 'Baby Beef Especial (275g)',
-        price: 60000,
-        badge: '⭐ Recomendado',
-        desc: 'Lomo magro 275 gr, asado al punto ideal. Servido con papas rústicas, ensalada y chimichurri casero.',
-        img: './assets/express_baby_beef.jpg'
-      }
+    const ALL_ITEMS = [
+      ...MENU_DATA.premium.map(i => ({ ...i, cat: 'premium' })),
+      ...MENU_DATA.normales.map(i => ({ ...i, cat: 'normales' })),
+      ...MENU_DATA.almuerzos.map(i => ({ ...i, cat: 'almuerzos' })),
+      ...MENU_DATA.entradas.map(i => ({ ...i, cat: 'entradas' })),
+      ...MENU_DATA.bebidas.map(i => ({ ...i, cat: 'bebidas' }))
     ];
 
     let cart = [];
-    let activeCut = null;
+    let activeItem = null;
     let modalQty = 1;
     let modalDoneness = 'Tres Cuartos (3/4)';
 
@@ -396,41 +490,26 @@
       return '$' + Number(n || 0).toLocaleString('es-CO');
     }
 
-    function resolveCutImage(cut) {
-      const nameL = (cut.name || '').toLowerCase();
-      if (cut.img && cut.img.startsWith('http')) return cut.img;
-      if (nameL.includes('new york')) return './assets/express_ribeye_angus.jpg';
-      if (nameL.includes('punta')) return './assets/express_punta_anca.jpg';
-      if (nameL.includes('baby')) return './assets/express_baby_beef.jpg';
-      if (nameL.includes('rib')) return './assets/express_ribeye_angus.jpg';
-      if (nameL.includes('picanha')) return './assets/express_picanha_angus.jpg';
-      if (nameL.includes('entraña')) return './assets/express_entrana_angus.jpg';
-      if (cut.img && cut.img.startsWith('./assets/')) return cut.img;
-      return './assets/bife_de_chorizo.jpg';
-    }
-
-    function getFallbackImage(cut) {
-      const nameL = (cut.name || '').toLowerCase();
-      if (nameL.includes('punta')) return './assets/express_punta_anca.jpg';
-      if (nameL.includes('baby')) return './assets/express_baby_beef.jpg';
-      if (nameL.includes('rib') || nameL.includes('new york')) return './assets/express_ribeye_angus.jpg';
-      if (nameL.includes('picanha')) return './assets/express_picanha_angus.jpg';
-      if (nameL.includes('entraña')) return './assets/express_entrana_angus.jpg';
-      return './assets/bife_de_chorizo.jpg';
-    }
-
-    function renderCutCard(cut, tier) {
-      const isPremium = tier === 'premium';
-      const imgSrc = resolveCutImage(cut);
-      const fallbackSrc = getFallbackImage(cut);
+    function renderCard(item, cat) {
+      const isPremium = cat === 'premium';
+      const isAlmuerzo = cat === 'almuerzos';
+      const isBebida = cat === 'bebidas';
 
       const borderClass = isPremium
-        ? 'border-amber-500/35 hover:border-amber-400/80 bg-gradient-to-br from-[#171512] via-[#14141b] to-[#111218]'
-        : 'border-zinc-800 hover:border-orange-500/60 bg-[#13141c]';
+        ? 'border-amber-500/40 hover:border-amber-400/85 bg-gradient-to-br from-[#191510] via-[#14141b] to-[#111218]'
+        : isAlmuerzo
+          ? 'border-emerald-500/25 hover:border-emerald-400/60 bg-[#12151a]'
+          : isBebida
+            ? 'border-rose-500/20 hover:border-rose-400/60 bg-[#15131a]'
+            : 'border-zinc-800 hover:border-orange-500/60 bg-[#13141c]';
 
       const badgeClass = isPremium
         ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-black'
-        : 'bg-orange-600/95 text-white';
+        : isAlmuerzo
+          ? 'bg-emerald-600/95 text-white'
+          : isBebida
+            ? 'bg-rose-600/95 text-white'
+            : 'bg-orange-600/95 text-white';
 
       const priceClass = isPremium ? 'text-amber-400' : 'text-white';
       const btnClass = isPremium
@@ -438,23 +517,23 @@
         : 'bg-orange-600 text-white hover:bg-orange-500';
 
       return `
-        <article onclick="openCutModal('${tier}', ${cut.id})" class="cut-card cursor-pointer rounded-2xl border ${borderClass} overflow-hidden shadow-lg flex flex-col sm:flex-row">
+        <article onclick="openItemModal(${item.id})" class="dish-card cursor-pointer rounded-2xl border ${borderClass} overflow-hidden shadow-lg flex flex-col sm:flex-row">
           <div class="relative w-full sm:w-40 h-44 sm:h-auto shrink-0 overflow-hidden bg-zinc-900">
-            <img src="${imgSrc}" onerror="this.onerror=null;this.src='${fallbackSrc}'" alt="${cut.name}" loading="lazy" class="w-full h-full object-cover">
+            <img src="${item.img}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover">
             <span class="absolute top-2.5 left-2.5 text-[10px] font-black uppercase tracking-wide px-2.5 py-1 rounded-full shadow-md ${badgeClass}">
-              ${cut.badge || (isPremium ? '👑 Premium' : '🥩 Selección Chef')}
+              ${item.badge}
             </span>
           </div>
 
           <div class="p-4 flex flex-col justify-between flex-1 gap-3">
             <div>
-              <h3 class="font-display text-2xl tracking-wide text-white leading-tight">${cut.name}</h3>
-              <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">${cut.desc || ''}</p>
+              <h3 class="font-display text-2xl tracking-wide text-white leading-tight">${item.name}</h3>
+              <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">${item.desc}</p>
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-white/5">
               <div>
                 <span class="block text-[9px] uppercase tracking-widest text-zinc-500 font-bold">Precio</span>
-                <span class="text-xl font-black ${priceClass}">${formatCOP(cut.price)}</span>
+                <span class="text-xl font-black ${priceClass}">${formatCOP(item.price)}</span>
               </div>
               <button type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold shadow-md flex items-center gap-1.5 transition-all ${btnClass}">
                 <i class="fa-solid fa-plus"></i>
@@ -466,61 +545,33 @@
       `;
     }
 
-    function renderCuts() {
-      document.getElementById('grid-premium').innerHTML = premiumCuts.map(c => renderCutCard(c, 'premium')).join('');
-      document.getElementById('grid-normal').innerHTML = normalCuts.map(c => renderCutCard(c, 'normal')).join('');
-
-      document.getElementById('count-premium').innerText = premiumCuts.length;
-      document.getElementById('count-normal').innerText = normalCuts.length;
-      document.getElementById('count-all').innerText = premiumCuts.length + normalCuts.length;
-    }
-
-    // Lectura automática (SOLO LECTURA) de precios y fotos oficiales desde Supabase,
-    // mostrando siempre todos los cortes activos (sin avisos de agotado)
-    async function syncLiveCatalogReadOnly() {
-      try {
-        const res = await fetch(`${CLOUD_CATALOG_URL}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) return;
-        const payload = await res.json();
-        const cat = payload && payload.catalog ? payload.catalog : null;
-        if (!cat) return;
-
-        if (Array.isArray(cat.cortes_importados) && cat.cortes_importados.length > 0) {
-          premiumCuts = cat.cortes_importados.map(item => ({ ...item, available: true }));
+    function renderAllMenu() {
+      Object.keys(MENU_DATA).forEach(cat => {
+        const container = document.getElementById(`grid-${cat}`);
+        if (container) {
+          container.innerHTML = MENU_DATA[cat].map(item => renderCard(item, cat)).join('');
         }
-        if (Array.isArray(cat.cortes_nacionales) && cat.cortes_nacionales.length > 0) {
-          normalCuts = cat.cortes_nacionales.map(item => ({ ...item, available: true }));
-        }
-        renderCuts();
-      } catch (e) {
-        // Respaldo local ya cargado
-      }
+      });
     }
 
     function filterCategory(cat, btn) {
       document.querySelectorAll('.filter-pill').forEach(b => {
-        b.className = 'filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-amber-500/50';
+        b.className = 'filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-amber-500/50';
       });
-      btn.className = 'filter-pill active shrink-0 px-4 py-2 rounded-full text-xs font-extrabold transition-all bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md shadow-orange-950/50';
+      btn.className = 'filter-pill active shrink-0 px-3.5 py-2 rounded-full text-xs font-extrabold transition-all bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md shadow-orange-950/50';
 
-      const secPrem = document.getElementById('section-premium');
-      const secNorm = document.getElementById('section-normal');
-      if (cat === 'premium') {
-        secPrem.classList.remove('hidden');
-        secNorm.classList.add('hidden');
-      } else if (cat === 'normal') {
-        secPrem.classList.add('hidden');
-        secNorm.classList.remove('hidden');
-      } else {
-        secPrem.classList.remove('hidden');
-        secNorm.classList.remove('hidden');
-      }
+      document.querySelectorAll('.menu-section').forEach(sec => {
+        if (cat === 'all' || sec.id === `section-${cat}`) {
+          sec.classList.remove('hidden');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
     }
 
-    function openCutModal(tier, id) {
-      const list = tier === 'premium' ? premiumCuts : normalCuts;
-      activeCut = list.find(c => String(c.id) === String(id));
-      if (!activeCut) return;
+    function openItemModal(id) {
+      activeItem = ALL_ITEMS.find(i => i.id === id);
+      if (!activeItem) return;
 
       modalQty = 1;
       modalDoneness = 'Tres Cuartos (3/4)';
@@ -528,37 +579,39 @@
       document.getElementById('modalQty').innerText = '1';
       document.getElementById('chosenDoneness').innerText = modalDoneness;
 
-      const imgEl = document.getElementById('modalImg');
-      imgEl.src = resolveCutImage(activeCut);
-      imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = getFallbackImage(activeCut); };
-
-      document.getElementById('modalTitle').innerText = activeCut.name;
-      document.getElementById('modalPrice').innerText = formatCOP(activeCut.price);
-      document.getElementById('modalDesc').innerText = activeCut.desc || '';
+      document.getElementById('modalImg').src = activeItem.img;
+      document.getElementById('modalTitle').innerText = activeItem.name;
+      document.getElementById('modalPrice').innerText = formatCOP(activeItem.price);
+      document.getElementById('modalDesc').innerText = activeItem.desc;
 
       const badgeEl = document.getElementById('modalBadge');
-      badgeEl.innerText = activeCut.badge || (tier === 'premium' ? '👑 Premium Angus' : '🥩 Corte Nacional');
-      badgeEl.className = tier === 'premium'
+      badgeEl.innerText = activeItem.badge;
+      badgeEl.className = activeItem.cat === 'premium'
         ? 'inline-block text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1 bg-amber-400 text-black'
         : 'inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1 bg-orange-600 text-white';
 
-      document.querySelectorAll('.doneness-opt').forEach((b, i) => {
-        if (i === 2) {
-          b.className = 'doneness-opt active p-2.5 rounded-xl bg-amber-500/15 border border-amber-500 text-left transition-all';
-        } else {
-          b.className = 'doneness-opt p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-left transition-all';
-        }
-      });
+      // Mostrar término de carne solo si aplica (carnes de res)
+      const donenessBlock = document.getElementById('donenessBlock');
+      if (activeItem.requiresDoneness) {
+        donenessBlock.classList.remove('hidden');
+        document.querySelectorAll('.doneness-opt').forEach((b, i) => {
+          b.className = i === 2
+            ? 'doneness-opt active p-2.5 rounded-xl bg-amber-500/15 border border-amber-500 text-left transition-all'
+            : 'doneness-opt p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-left transition-all';
+        });
+      } else {
+        donenessBlock.classList.add('hidden');
+      }
 
       updateModalSubtotal();
-      const modal = document.getElementById('cutModal');
+      const modal = document.getElementById('itemModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
     }
 
-    function closeCutModal() {
-      const modal = document.getElementById('cutModal');
+    function closeItemModal() {
+      const modal = document.getElementById('itemModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
@@ -580,25 +633,25 @@
     }
 
     function updateModalSubtotal() {
-      if (!activeCut) return;
-      document.getElementById('modalBtnSubtotal').innerText = formatCOP(activeCut.price * modalQty);
+      if (!activeItem) return;
+      document.getElementById('modalBtnSubtotal').innerText = formatCOP(activeItem.price * modalQty);
     }
 
-    function addCutToCart() {
-      if (!activeCut) return;
+    function addItemToCart() {
+      if (!activeItem) return;
       const notes = document.getElementById('modalNotes').value.trim();
 
       cart.push({
         uid: Date.now() + Math.random(),
-        name: activeCut.name,
-        price: activeCut.price,
+        name: activeItem.name,
+        price: activeItem.price,
         qty: modalQty,
-        doneness: modalDoneness,
+        doneness: activeItem.requiresDoneness ? modalDoneness : null,
         notes: notes
       });
 
-      const addedName = activeCut.name;
-      closeCutModal();
+      const addedName = activeItem.name;
+      closeItemModal();
       updateCartUI();
       showToast(`${addedName} agregado al pedido`);
     }
@@ -651,7 +704,7 @@
         <div class="p-3.5 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-start justify-between gap-3">
           <div class="space-y-1">
             <div class="font-extrabold text-sm text-white">${item.qty}x ${item.name}</div>
-            <div class="text-[11px] text-amber-400 font-semibold">🔥 Término: ${item.doneness}</div>
+            ${item.doneness ? `<div class="text-[11px] text-amber-400 font-semibold">🔥 Término: ${item.doneness}</div>` : ''}
             ${item.notes ? `<div class="text-[11px] text-zinc-300 italic">📝 Observación: "${item.notes}"</div>` : ''}
             <div class="text-xs font-black text-white pt-1">${formatCOP(item.price * item.qty)}</div>
           </div>
@@ -668,13 +721,13 @@
       const generalObs = document.getElementById('generalObservations').value.trim();
       const totalVal = cart.reduce((s, i) => s + i.price * i.qty, 0);
 
-      let msg = `🔥 *PEDIDO DE CORTES - CANDOMBE PARRILLA*\n`;
+      let msg = `🔥 *PEDIDO - CANDOMBE PARRILLA*\n`;
       if (mesa) msg += `🪑 *Nombre / Mesa:* ${mesa}\n`;
       msg += `━━━━━━━━━━━━━━━━━━\n`;
 
       cart.forEach((item, idx) => {
         msg += `*${idx + 1}. ${item.qty}x ${item.name}* — ${formatCOP(item.price * item.qty)}\n`;
-        msg += `   • Término: ${item.doneness}\n`;
+        if (item.doneness) msg += `   • Término: ${item.doneness}\n`;
         if (item.notes) msg += `   • Observaciones: ${item.notes}\n`;
       });
 
@@ -684,7 +737,7 @@
       }
 
       msg += `━━━━━━━━━━━━━━━━━━\n`;
-      msg += `💰 *TOTAL EN CORTES: ${formatCOP(totalVal)} COP*`;
+      msg += `💰 *TOTAL DEL PEDIDO: ${formatCOP(totalVal)} COP*`;
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
     }
@@ -701,8 +754,7 @@
       }, 2400);
     }
 
-    renderCuts();
-    syncLiveCatalogReadOnly();
+    renderAllMenu();
   </script>
 </body>
 </html>
