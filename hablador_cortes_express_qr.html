@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-[#09090d] text-slate-100 antialiased">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Menú Express de Cortes • Candombe Parrilla</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Bebas Neue"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      body { background: #ffffff !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .qr-flyer {
+        border: 2px solid #222 !important;
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-full flex flex-col items-center justify-center p-4 sm:p-8 font-sans">
+
+  <!-- BARRA DE HERRAMIENTAS (NO SE IMPRIME) -->
+  <div class="no-print max-w-md w-full mb-6 bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xl">
+    <div class="text-center sm:text-left">
+      <h2 class="text-sm font-extrabold text-white">Código QR • Menú Express de Cortes</h2>
+      <p class="text-[11px] text-zinc-400">Independiente del menú completo</p>
+    </div>
+    <div class="flex items-center gap-2 flex-wrap justify-center">
+      <a href="./cortes-express.html" target="_blank" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-bold transition-all">
+        <i class="fa-solid fa-eye mr-1"></i>Ver Menú
+      </a>
+      <a href="./assets/qr_cortes_express.png" download="QR_Menu_Express_Cortes_Candombe.png" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all">
+        <i class="fa-solid fa-download mr-1"></i>Bajar QR
+      </a>
+      <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white text-xs font-extrabold shadow-md transition-all">
+        <i class="fa-solid fa-print mr-1"></i>Imprimir
+      </button>
+    </div>
+  </div>
+
+  <!-- HABLADOR / TARJETA IMPRIMIBLE CON UN SOLO CÓDIGO QR -->
+  <div class="qr-flyer w-full max-w-[380px] bg-gradient-to-b from-[#14131a] via-[#0e0e14] to-[#08080c] rounded-[36px] border-2 border-amber-500/45 p-7 text-center relative overflow-hidden shadow-2xl space-y-5">
+    <div class="absolute -top-24 -left-24 w-48 h-48 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-orange-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- MARCA -->
+    <div class="relative z-10 space-y-1">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-orange-600 to-amber-400 p-0.5 shadow-lg">
+        <div class="w-full h-full bg-zinc-950 rounded-[14px] flex items-center justify-center">
+          <i class="fa-solid fa-fire text-amber-400 text-2xl"></i>
+        </div>
+      </div>
+      <h1 class="font-display text-4xl tracking-[0.14em] text-white leading-none pt-1">CANDOMBE</h1>
+      <p class="text-[10px] uppercase tracking-[0.3em] text-amber-400 font-extrabold">Menú Express de Cortes</p>
+    </div>
+
+    <!-- BADGE -->
+    <div class="relative z-10 inline-flex items-center gap-2 bg-amber-500/15 border border-amber-500/40 px-4 py-1.5 rounded-full">
+      <i class="fa-solid fa-crown text-amber-400 text-xs"></i>
+      <span class="text-[11px] font-black tracking-wider text-amber-200 uppercase">Cortes Premium &amp; Normales</span>
+    </div>
+
+    <!-- CÓDIGO QR ÚNICO -->
+    <div class="relative z-10 py-1">
+      <div class="w-52 h-52 mx-auto bg-white p-3.5 rounded-3xl shadow-2xl border-4 border-amber-500/40 flex items-center justify-center">
+        <img src="./assets/qr_cortes_express.png" alt="Código QR Menú Express de Cortes Candombe" class="w-full h-full object-contain">
+      </div>
+      <p class="text-xs font-extrabold text-amber-400 uppercase tracking-[0.2em] mt-3">
+        Escanea con tu cámara
+      </p>
+    </div>
+
+    <!-- RESUMEN VISUAL DE LOS DOS GRUPOS -->
+    <div class="relative z-10 grid grid-cols-2 gap-2.5 text-left">
+      <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-3">
+        <span class="text-[10px] font-black text-amber-400 uppercase block">👑 Premium Angus</span>
+        <p class="text-[10px] text-zinc-300 mt-1 leading-snug">Rib Eye, Entraña y Picanha (400g)</p>
+      </div>
+      <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-3">
+        <span class="text-[10px] font-black text-orange-400 uppercase block">🥩 Normales Chef</span>
+        <p class="text-[10px] text-zinc-300 mt-1 leading-snug">Punta de Anca, Bife NY y Baby Beef</p>
+      </div>
+    </div>
+
+    <!-- PIE -->
+    <div class="relative z-10 pt-1">
+      <p class="text-[11px] text-zinc-300 font-bold">Hacienda El Castillo • Jamundí</p>
+      <p class="text-[10px] text-amber-400/80 font-semibold mt-0.5">tinyurl.com/candombe-cortes</p>
+    </div>
+  </div>
+
+</body>
+</html>
