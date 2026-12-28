@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Candombe Parrilla • Menú Express de Cortes</title>
-  <meta name="description" content="Menú Express de Cortes Premium Importados y Cortes Normales Nacionales al Carbón • Candombe Parrilla, Hacienda El Castillo, Jamundí.">
+  <title>Candombe Parrilla • Menú de Cortes al Carbón</title>
+  <meta name="description" content="Menú de Cortes Premium Importados y Cortes Nacionales al Carbón • Candombe Parrilla, Hacienda El Castillo, Jamundí.">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -65,8 +65,8 @@
     <!-- HEADER DE MARCA -->
     <header class="px-5 pt-6 pb-4 text-center relative">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[10px] font-extrabold uppercase tracking-[0.2em] mb-3">
-        <i class="fa-solid fa-bolt"></i>
-        <span>Menú Express • Solo Cortes al Carbón</span>
+        <i class="fa-solid fa-fire-flame-curved"></i>
+        <span>Menú de Cortes al Carbón</span>
       </div>
 
       <div class="flex items-center justify-center gap-3">
@@ -82,7 +82,7 @@
       </div>
 
       <p class="text-xs text-zinc-400 mt-3 max-w-sm mx-auto leading-relaxed">
-        Selección express de nuestros cortes premium importados y cortes nacionales al carbón.
+        Selección de cortes premium importados y cortes nacionales asados a la brasa al término de su preferencia.
       </p>
     </header>
 
@@ -170,28 +170,22 @@
         </div>
       </section>
 
-      <!-- PIE DE PÁGINA CON ACCESO OPCIONAL AL MENÚ COMPLETO -->
-      <footer class="pt-2 pb-6 text-center space-y-3">
-        <a href="https://candombe-parrilla.vercel.app/" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-zinc-300 transition-all">
-          <i class="fa-solid fa-book-open text-amber-400"></i>
-          <span>Ver carta completa (entradas, burgers y bebidas)</span>
-        </a>
-        <div>
-          <p class="text-[11px] text-zinc-500">Hacienda El Castillo • Jamundí, Valle del Cauca</p>
-          <p id="syncStatusLabel" class="text-[10px] text-zinc-600 mt-0.5">Precios en Pesos Colombianos (COP) • Sincronizado en vivo</p>
-        </div>
+      <!-- PIE DE PÁGINA -->
+      <footer class="pt-2 pb-6 text-center space-y-1">
+        <p class="text-[11px] text-zinc-400 font-semibold">Candombe Parrilla • Hacienda El Castillo, Jamundí</p>
+        <p class="text-[10px] text-zinc-600">Precios en Pesos Colombianos (COP)</p>
       </footer>
 
     </main>
   </div>
 
-  <!-- BARRA FLOTANTE DE PEDIDO EXPRESS -->
+  <!-- BARRA FLOTANTE DE PEDIDO -->
   <div id="floatingCartBar" class="fixed bottom-0 inset-x-0 z-40 p-3 hidden">
     <div class="max-w-lg mx-auto">
       <button onclick="openCartModal()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-orange-600 via-amber-600 to-orange-500 text-white font-extrabold shadow-2xl shadow-orange-950/80 flex items-center justify-between active:scale-[0.99] transition-transform">
         <div class="flex items-center gap-3">
           <span id="cartCountBadge" class="w-7 h-7 rounded-full bg-black/30 flex items-center justify-center text-xs font-black">0</span>
-          <span class="text-sm">Ver Pedido Express</span>
+          <span class="text-sm">Ver mi pedido</span>
         </div>
         <div class="flex items-center gap-2">
           <span id="cartTotalLabel" class="text-base font-black">$0</span>
@@ -248,10 +242,13 @@
           </div>
         </div>
 
-        <!-- NOTAS -->
+        <!-- OBSERVACIONES / ADICIONALES -->
         <div class="space-y-1.5 pt-2 border-t border-zinc-800">
-          <label class="text-xs font-bold text-zinc-300 block">Notas para la parrilla (opcional)</label>
-          <input id="modalNotes" type="text" placeholder="Ej: Chimichurri aparte, poca sal, sin ensalada..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+          <label for="modalNotes" class="text-xs font-extrabold text-white flex items-center gap-1.5">
+            <i class="fa-solid fa-pen-to-square text-amber-400"></i>
+            <span>2. Observaciones / ¿Desea añadir algo más?</span>
+          </label>
+          <textarea id="modalNotes" rows="2" placeholder="Ej: Añadir bebida, entrada adicional, cambio de guarnición, chimichurri aparte, poca sal..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500 resize-none"></textarea>
         </div>
 
         <!-- CANTIDAD Y AGREGAR -->
@@ -272,11 +269,11 @@
 
   <!-- MODAL RESUMEN DE PEDIDO WHATSAPP -->
   <div id="cartModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center" onclick="if(event.target === this) closeCartModal()">
-    <div class="animate-sheet w-full max-w-lg bg-[#12131a] border-t sm:border border-zinc-800 rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col shadow-2xl">
+    <div class="animate-sheet w-full max-w-lg bg-[#12131a] border-t sm:border border-zinc-800 rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl">
       <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
         <div>
-          <h3 class="font-display text-2xl tracking-wider text-white">TU PEDIDO EXPRESS</h3>
-          <p class="text-[11px] text-zinc-400">Se envía directo a parrilla por WhatsApp</p>
+          <h3 class="font-display text-2xl tracking-wider text-white">TU PEDIDO</h3>
+          <p class="text-[11px] text-zinc-400">Se envía directo a cocina por WhatsApp</p>
         </div>
         <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
@@ -287,32 +284,39 @@
 
       <div class="p-5 border-t border-zinc-800 space-y-3 bg-zinc-950/60 rounded-b-3xl">
         <div>
-          <label class="text-[11px] font-bold text-zinc-400 block mb-1">Número de Mesa o Nombre (opcional)</label>
-          <input id="customerMesaInput" type="text" placeholder="Ej: Mesa 4 / Para recoger" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+          <label for="customerMesaInput" class="text-[11px] font-bold text-zinc-300 block mb-1">Nombre / Mesa (opcional)</label>
+          <input id="customerMesaInput" type="text" placeholder="Ej: Mesa VIP / Nombre del comensal" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+        </div>
+        <div>
+          <label for="generalObservations" class="text-[11px] font-bold text-zinc-300 flex items-center gap-1.5 mb-1">
+            <i class="fa-solid fa-pen-to-square text-amber-400"></i>
+            <span>Observaciones generales / Adicionales (bebidas, entradas, etc.)</span>
+          </label>
+          <textarea id="generalObservations" rows="2" placeholder="Ej: Añadir 2 botellas de agua, vino tinto, entrada para compartir o cualquier solicitud especial..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500 resize-none"></textarea>
         </div>
         <div class="flex items-center justify-between text-sm pt-1">
-          <span class="text-zinc-400 font-semibold">Total del pedido</span>
+          <span class="text-zinc-400 font-semibold">Total en cortes</span>
           <span id="cartModalTotal" class="text-xl font-black text-amber-400">$0</span>
         </div>
-        <button onclick="sendExpressWhatsApp()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
+        <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
           <i class="fa-brands fa-whatsapp text-lg"></i>
-          <span>Enviar Pedido a Parrilla</span>
+          <span>Enviar Pedido por WhatsApp</span>
         </button>
       </div>
     </div>
   </div>
 
   <!-- TOAST -->
-  <div id="expressToast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-full text-white text-xs font-extrabold shadow-2xl items-center gap-2 max-w-[92%] text-center">
-    <i id="expressToastIcon" class="fa-solid fa-circle-check"></i>
-    <span id="expressToastMsg"></span>
+  <div id="orderToast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-extrabold shadow-2xl items-center gap-2 max-w-[92%] text-center">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="orderToastMsg"></span>
   </div>
 
   <script>
     const WHATSAPP_NUMBER = '573151020757';
     const CLOUD_CATALOG_URL = 'https://xzdrzbaqivsonmuxsruk.supabase.co/storage/v1/object/public/candombe_menu/catalog.json';
 
-    // Respaldo exacto del catálogo oficial (en caso de red lenta o sin conexión a nube)
+    // Base oficial de cortes (todos siempre disponibles, sin etiquetas de agotado)
     let premiumCuts = [
       {
         id: 3,
@@ -320,8 +324,7 @@
         price: 103000,
         badge: '⭐ Recomendado',
         desc: 'Corte delgado de 300 gr y muy sabroso, a la parrilla. Servido con papas en casco, ensalada y chimichurri casero.',
-        img: './assets/express_entrana_angus.jpg',
-        available: true
+        img: './assets/express_entrana_angus.jpg'
       },
       {
         id: 37,
@@ -329,8 +332,7 @@
         price: 97000,
         badge: '⭐ Recomendado',
         desc: 'Jugoso corte Angus con papas en casco, ensalada y chimichurri de la casa. ¡Pura calidad en cada bocado!',
-        img: './assets/express_picanha_angus.jpg',
-        available: true
+        img: './assets/express_picanha_angus.jpg'
       },
       {
         id: 36,
@@ -338,8 +340,7 @@
         price: 97000,
         badge: '🥩 Marmoleado',
         desc: 'Corte marmoleado y jugoso, asado al punto ideal. Servido con papas en casco, ensalada y chimichurri casero.',
-        img: './assets/express_ribeye_angus.jpg',
-        available: false
+        img: './assets/express_ribeye_angus.jpg'
       },
       {
         id: 1,
@@ -347,8 +348,7 @@
         price: 94000,
         badge: '🥩 Corte 300g',
         desc: 'Tremendo corte de 300 gramos, jugoso y lleno de sabor. Lo acompañamos con papas en casco, ensalada y chimichurri casero.',
-        img: './assets/bife_de_chorizo.jpg',
-        available: false
+        img: './assets/express_ribeye_angus.jpg'
       },
       {
         id: 2,
@@ -356,8 +356,7 @@
         price: 94000,
         badge: '🥩 Costilla de Res',
         desc: '300 gr costilla de res cocinada lentamente a la parrilla. Acompañada de papas en casco, ensalada fresca y chimichurri casero.',
-        img: './assets/express_entrana_angus.jpg',
-        available: false
+        img: './assets/express_entrana_angus.jpg'
       }
     ];
 
@@ -368,8 +367,7 @@
         price: 64000,
         badge: '🥩 Corte Grueso 300g',
         desc: '300 gr Corte grueso y jugoso de lomo, con buen equilibrio entre grasa y sabor. Lo acompañamos con papas rústicas, ensalada y chimichurri casero.',
-        img: './assets/bife_de_chorizo.jpg',
-        available: true
+        img: './assets/bife_de_chorizo.jpg'
       },
       {
         id: 5,
@@ -377,8 +375,7 @@
         price: 64000,
         badge: '⭐ Recomendado',
         desc: 'Jugosa punta de anca de 300 gr con papas rústicas, ensalada y chimichurri de la casa. ¡Pura calidad en cada bocado!',
-        img: './assets/express_punta_anca.jpg',
-        available: true
+        img: './assets/express_punta_anca.jpg'
       },
       {
         id: 6,
@@ -386,8 +383,7 @@
         price: 60000,
         badge: '⭐ Recomendado',
         desc: 'Lomo magro 275 gr, asado al punto ideal. Servido con papas rústicas, ensalada y chimichurri casero.',
-        img: './assets/express_baby_beef.jpg',
-        available: true
+        img: './assets/express_baby_beef.jpg'
       }
     ];
 
@@ -403,6 +399,7 @@
     function resolveCutImage(cut) {
       const nameL = (cut.name || '').toLowerCase();
       if (cut.img && cut.img.startsWith('http')) return cut.img;
+      if (nameL.includes('new york')) return './assets/express_ribeye_angus.jpg';
       if (nameL.includes('punta')) return './assets/express_punta_anca.jpg';
       if (nameL.includes('baby')) return './assets/express_baby_beef.jpg';
       if (nameL.includes('rib')) return './assets/express_ribeye_angus.jpg';
@@ -416,7 +413,7 @@
       const nameL = (cut.name || '').toLowerCase();
       if (nameL.includes('punta')) return './assets/express_punta_anca.jpg';
       if (nameL.includes('baby')) return './assets/express_baby_beef.jpg';
-      if (nameL.includes('rib')) return './assets/express_ribeye_angus.jpg';
+      if (nameL.includes('rib') || nameL.includes('new york')) return './assets/express_ribeye_angus.jpg';
       if (nameL.includes('picanha')) return './assets/express_picanha_angus.jpg';
       if (nameL.includes('entraña')) return './assets/express_entrana_angus.jpg';
       return './assets/bife_de_chorizo.jpg';
@@ -424,44 +421,34 @@
 
     function renderCutCard(cut, tier) {
       const isPremium = tier === 'premium';
-      const isAvail = cut.available !== false;
       const imgSrc = resolveCutImage(cut);
       const fallbackSrc = getFallbackImage(cut);
 
-      const borderClass = !isAvail
-        ? 'border-red-900/50 bg-red-950/15 opacity-75'
-        : isPremium
-          ? 'border-amber-500/35 hover:border-amber-400/80 bg-gradient-to-br from-[#171512] via-[#14141b] to-[#111218]'
-          : 'border-zinc-800 hover:border-orange-500/60 bg-[#13141c]';
+      const borderClass = isPremium
+        ? 'border-amber-500/35 hover:border-amber-400/80 bg-gradient-to-br from-[#171512] via-[#14141b] to-[#111218]'
+        : 'border-zinc-800 hover:border-orange-500/60 bg-[#13141c]';
 
-      const badgeHtml = !isAvail
-        ? '<span class="absolute top-2.5 left-2.5 text-[10px] font-black uppercase tracking-wide px-2.5 py-1 rounded-full shadow-md bg-red-600 text-white">🔴 Agotado Hoy</span>'
-        : `<span class="absolute top-2.5 left-2.5 text-[10px] font-black uppercase tracking-wide px-2.5 py-1 rounded-full shadow-md ${isPremium ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-black' : 'bg-orange-600/95 text-white'}">${cut.badge || (isPremium ? '👑 Premium' : '🥩 Selección Chef')}</span>`;
+      const badgeClass = isPremium
+        ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-black'
+        : 'bg-orange-600/95 text-white';
 
-      const priceClass = !isAvail ? 'text-zinc-500 line-through' : (isPremium ? 'text-amber-400' : 'text-white');
-
-      const btnHtml = isAvail
-        ? `<button type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold shadow-md flex items-center gap-1.5 transition-all ${isPremium ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-black hover:from-amber-400 hover:to-orange-400' : 'bg-orange-600 text-white hover:bg-orange-500'}">
-            <i class="fa-solid fa-plus"></i>
-            <span>Elegir término</span>
-          </button>`
-        : `<span class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-zinc-900 text-red-400 border border-red-900/50">Agotado</span>`;
-
-      const safeName = (cut.name || '').replace(/'/g, "\\'");
-      const clickAction = isAvail
-        ? `openCutModal('${tier}', ${cut.id})`
-        : `showToast('Lo sentimos, ${safeName} está agotado en este momento.', true)`;
+      const priceClass = isPremium ? 'text-amber-400' : 'text-white';
+      const btnClass = isPremium
+        ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-black hover:from-amber-400 hover:to-orange-400'
+        : 'bg-orange-600 text-white hover:bg-orange-500';
 
       return `
-        <article onclick="${clickAction}" class="cut-card cursor-pointer rounded-2xl border ${borderClass} overflow-hidden shadow-lg flex flex-col sm:flex-row">
+        <article onclick="openCutModal('${tier}', ${cut.id})" class="cut-card cursor-pointer rounded-2xl border ${borderClass} overflow-hidden shadow-lg flex flex-col sm:flex-row">
           <div class="relative w-full sm:w-40 h-44 sm:h-auto shrink-0 overflow-hidden bg-zinc-900">
-            <img src="${imgSrc}" onerror="this.onerror=null;this.src='${fallbackSrc}'" alt="${cut.name}" loading="lazy" class="w-full h-full object-cover ${isAvail ? '' : 'grayscale opacity-65'}">
-            ${badgeHtml}
+            <img src="${imgSrc}" onerror="this.onerror=null;this.src='${fallbackSrc}'" alt="${cut.name}" loading="lazy" class="w-full h-full object-cover">
+            <span class="absolute top-2.5 left-2.5 text-[10px] font-black uppercase tracking-wide px-2.5 py-1 rounded-full shadow-md ${badgeClass}">
+              ${cut.badge || (isPremium ? '👑 Premium' : '🥩 Selección Chef')}
+            </span>
           </div>
 
           <div class="p-4 flex flex-col justify-between flex-1 gap-3">
             <div>
-              <h3 class="font-display text-2xl tracking-wide ${isAvail ? 'text-white' : 'text-zinc-400'} leading-tight">${cut.name}</h3>
+              <h3 class="font-display text-2xl tracking-wide text-white leading-tight">${cut.name}</h3>
               <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">${cut.desc || ''}</p>
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-white/5">
@@ -469,7 +456,10 @@
                 <span class="block text-[9px] uppercase tracking-widest text-zinc-500 font-bold">Precio</span>
                 <span class="text-xl font-black ${priceClass}">${formatCOP(cut.price)}</span>
               </div>
-              ${btnHtml}
+              <button type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold shadow-md flex items-center gap-1.5 transition-all ${btnClass}">
+                <i class="fa-solid fa-plus"></i>
+                <span>Seleccionar</span>
+              </button>
             </div>
           </div>
         </article>
@@ -477,19 +467,16 @@
     }
 
     function renderCuts() {
-      // Ordenar disponibles primero dentro de cada categoría para mejor experiencia
-      const sortedPrem = [...premiumCuts].sort((a, b) => (b.available !== false) - (a.available !== false));
-      const sortedNorm = [...normalCuts].sort((a, b) => (b.available !== false) - (a.available !== false));
+      document.getElementById('grid-premium').innerHTML = premiumCuts.map(c => renderCutCard(c, 'premium')).join('');
+      document.getElementById('grid-normal').innerHTML = normalCuts.map(c => renderCutCard(c, 'normal')).join('');
 
-      document.getElementById('grid-premium').innerHTML = sortedPrem.map(c => renderCutCard(c, 'premium')).join('');
-      document.getElementById('grid-normal').innerHTML = sortedNorm.map(c => renderCutCard(c, 'normal')).join('');
-
-      document.getElementById('count-premium').innerText = sortedPrem.length;
-      document.getElementById('count-normal').innerText = sortedNorm.length;
-      document.getElementById('count-all').innerText = sortedPrem.length + sortedNorm.length;
+      document.getElementById('count-premium').innerText = premiumCuts.length;
+      document.getElementById('count-normal').innerText = normalCuts.length;
+      document.getElementById('count-all').innerText = premiumCuts.length + normalCuts.length;
     }
 
-    // Lectura automática (100% SOLO LECTURA) desde el catálogo oficial de Candombe en Supabase
+    // Lectura automática (SOLO LECTURA) de precios y fotos oficiales desde Supabase,
+    // mostrando siempre todos los cortes activos (sin avisos de agotado)
     async function syncLiveCatalogReadOnly() {
       try {
         const res = await fetch(`${CLOUD_CATALOG_URL}?t=${Date.now()}`, { cache: 'no-store' });
@@ -499,14 +486,14 @@
         if (!cat) return;
 
         if (Array.isArray(cat.cortes_importados) && cat.cortes_importados.length > 0) {
-          premiumCuts = cat.cortes_importados;
+          premiumCuts = cat.cortes_importados.map(item => ({ ...item, available: true }));
         }
         if (Array.isArray(cat.cortes_nacionales) && cat.cortes_nacionales.length > 0) {
-          normalCuts = cat.cortes_nacionales;
+          normalCuts = cat.cortes_nacionales.map(item => ({ ...item, available: true }));
         }
         renderCuts();
       } catch (e) {
-        // Si falla la red, ya está renderizado el respaldo oficial
+        // Respaldo local ya cargado
       }
     }
 
@@ -533,7 +520,7 @@
     function openCutModal(tier, id) {
       const list = tier === 'premium' ? premiumCuts : normalCuts;
       activeCut = list.find(c => String(c.id) === String(id));
-      if (!activeCut || activeCut.available === false) return;
+      if (!activeCut) return;
 
       modalQty = 1;
       modalDoneness = 'Tres Cuartos (3/4)';
@@ -613,7 +600,7 @@
       const addedName = activeCut.name;
       closeCutModal();
       updateCartUI();
-      showToast(`${addedName} agregado al pedido`, false);
+      showToast(`${addedName} agregado al pedido`);
     }
 
     function updateCartUI() {
@@ -665,7 +652,7 @@
           <div class="space-y-1">
             <div class="font-extrabold text-sm text-white">${item.qty}x ${item.name}</div>
             <div class="text-[11px] text-amber-400 font-semibold">🔥 Término: ${item.doneness}</div>
-            ${item.notes ? `<div class="text-[11px] text-zinc-300 italic">📝 "${item.notes}"</div>` : ''}
+            ${item.notes ? `<div class="text-[11px] text-zinc-300 italic">📝 Observación: "${item.notes}"</div>` : ''}
             <div class="text-xs font-black text-white pt-1">${formatCOP(item.price * item.qty)}</div>
           </div>
           <button onclick="removeCartItem(${item.uid})" class="text-zinc-500 hover:text-red-400 p-1.5">
@@ -675,41 +662,45 @@
       `).join('');
     }
 
-    function sendExpressWhatsApp() {
+    function sendWhatsAppOrder() {
       if (cart.length === 0) return;
       const mesa = document.getElementById('customerMesaInput').value.trim();
+      const generalObs = document.getElementById('generalObservations').value.trim();
       const totalVal = cart.reduce((s, i) => s + i.price * i.qty, 0);
 
-      let msg = `🔥 *PEDIDO EXPRESS DE CORTES - CANDOMBE PARRILLA*\n`;
-      if (mesa) msg += `🪑 *Mesa / Cliente:* ${mesa}\n`;
+      let msg = `🔥 *PEDIDO DE CORTES - CANDOMBE PARRILLA*\n`;
+      if (mesa) msg += `🪑 *Nombre / Mesa:* ${mesa}\n`;
       msg += `━━━━━━━━━━━━━━━━━━\n`;
 
       cart.forEach((item, idx) => {
         msg += `*${idx + 1}. ${item.qty}x ${item.name}* — ${formatCOP(item.price * item.qty)}\n`;
         msg += `   • Término: ${item.doneness}\n`;
-        if (item.notes) msg += `   • Nota: ${item.notes}\n`;
+        if (item.notes) msg += `   • Observaciones: ${item.notes}\n`;
       });
 
+      if (generalObs) {
+        msg += `━━━━━━━━━━━━━━━━━━\n`;
+        msg += `📝 *Observaciones / Adicionales:*\n${generalObs}\n`;
+      }
+
       msg += `━━━━━━━━━━━━━━━━━━\n`;
-      msg += `💰 *TOTAL ESTIMADO: ${formatCOP(totalVal)} COP*`;
+      msg += `💰 *TOTAL EN CORTES: ${formatCOP(totalVal)} COP*`;
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    function showToast(text, isWarning = false) {
-      const t = document.getElementById('expressToast');
-      const icon = document.getElementById('expressToastIcon');
-      document.getElementById('expressToastMsg').innerText = text;
-      t.className = `fixed top-5 left-1/2 -translate-x-1/2 z-[60] flex px-4 py-2.5 rounded-full text-white text-xs font-extrabold shadow-2xl items-center gap-2 max-w-[92%] text-center ${isWarning ? 'bg-red-700 border border-red-400/50' : 'bg-emerald-600'}`;
-      icon.className = isWarning ? 'fa-solid fa-triangle-exclamation' : 'fa-solid fa-circle-check';
+    function showToast(text) {
+      const t = document.getElementById('orderToast');
+      document.getElementById('orderToastMsg').innerText = text;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         t.classList.add('hidden');
         t.classList.remove('flex');
-      }, 2600);
+      }, 2400);
     }
 
-    // Render inmediato + sincronización en vivo de solo lectura con la nube
     renderCuts();
     syncLiveCatalogReadOnly();
   </script>
