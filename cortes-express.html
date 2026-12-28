@@ -86,25 +86,25 @@
       </p>
     </header>
 
-    <!-- BARRA DE CATEGORÍAS (STICKY) -->
-    <nav class="sticky top-0 z-30 glass border-y border-white/10 px-4 py-3">
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <button onclick="filterCategory('all', this)" class="filter-pill active shrink-0 px-3.5 py-2 rounded-full text-xs font-extrabold transition-all bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md shadow-orange-950/50">
+    <!-- BARRA DE CATEGORÍAS (STICKY, TODAS VISIBLES EN PC Y CELULAR) -->
+    <nav class="sticky top-0 z-30 glass border-y border-white/10 px-3 py-3">
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button onclick="filterCategory('all', this)" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md shadow-orange-950/50">
           🔥 Todos (12)
         </button>
-        <button onclick="filterCategory('premium', this)" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-amber-300 border border-amber-500/30 hover:border-amber-400">
+        <button onclick="filterCategory('premium', this)" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-zinc-900 text-amber-300 border border-amber-500/30 hover:border-amber-400">
           👑 Premium (2)
         </button>
-        <button onclick="filterCategory('normales', this)" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-orange-500/50">
+        <button onclick="filterCategory('normales', this)" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-200 border border-zinc-700 hover:border-orange-500/50">
           🥩 Cortes (3)
         </button>
-        <button onclick="filterCategory('almuerzos', this)" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-orange-500/50">
+        <button onclick="filterCategory('almuerzos', this)" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-200 border border-zinc-700 hover:border-orange-500/50">
           🍽️ Almuerzos (3)
         </button>
-        <button onclick="filterCategory('entradas', this)" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-orange-500/50">
+        <button onclick="filterCategory('entradas', this)" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-200 border border-zinc-700 hover:border-orange-500/50">
           🥟 Entrada (1)
         </button>
-        <button onclick="filterCategory('bebidas', this)" class="filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-orange-500/50">
+        <button onclick="filterCategory('bebidas', this)" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-200 border border-zinc-700 hover:border-orange-500/50">
           🍹 Bebidas (3)
         </button>
       </div>
@@ -556,9 +556,9 @@
 
     function filterCategory(cat, btn) {
       document.querySelectorAll('.filter-pill').forEach(b => {
-        b.className = 'filter-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-300 border border-zinc-700 hover:border-amber-500/50';
+        b.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition-all bg-zinc-900 text-zinc-200 border border-zinc-700 hover:border-amber-500/50';
       });
-      btn.className = 'filter-pill active shrink-0 px-3.5 py-2 rounded-full text-xs font-extrabold transition-all bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md shadow-orange-950/50';
+      btn.className = 'filter-pill active px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md shadow-orange-950/50';
 
       document.querySelectorAll('.menu-section').forEach(sec => {
         if (cat === 'all' || sec.id === `section-${cat}`) {
@@ -567,6 +567,7 @@
           sec.classList.add('hidden');
         }
       });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function openItemModal(id) {
